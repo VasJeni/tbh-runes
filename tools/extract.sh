@@ -13,4 +13,5 @@ python3 -I $X/pos.py "$G/level0" $O/page/pos.json >/dev/null
 python3 -I $X/atlas.py $O "$G/sharedassets0.assets.resS" >/dev/null
 python3 -I $X/hic.py $O "$G"
 python3 -I $X/items.py $O "$G/sharedassets0.assets.resS"
+python3 -I $X/pets.py $O "$G/sharedassets0.assets.resS"
 echo done

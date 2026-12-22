@@ -119,6 +119,6 @@ GEAR=dict(rc={c:LOC.get('Relic_'+c) for c in ['Red','Blue','Yellow','Purple','Wh
 print('uniques',len(uq),'lost',sum(e['lost'] for e in uq.values()),'mats',len(mats),'res',len(res),'res w/o reliquary',sum(1 for r in res if not r['g']))
 exec(open(H0+'/db.py',encoding='utf8').read())
 t=open(H0+'/src/page.html',encoding='utf8').read()
-for a,b in (('__ATLAS__',b64(S+'/page/atlas.png')),('__HATLAS__',b64(S+'/page/hatlas.png')),('__HW__',str(hi['size'][0])),('__HH__',str(hi['size'][1])),('__DATA__',j(D)),('__ICONS__',j(ic)),('__HEROES__',j(HE)),('__HICONS__',j(hi)),('__GEAR__',j(GEAR)),('__DB__',j(DB)),('__IATLAS__',b64(S+'/page/iatlas.png')),('__IW__',str(ii['size'][0])),('__IH__',str(ii['size'][1])),('__IICONS__',j(ii['pos']))):
+for a,b in (('__ATLAS__',b64(S+'/page/atlas.png')),('__HATLAS__',b64(S+'/page/hatlas.png')),('__HW__',str(hi['size'][0])),('__HH__',str(hi['size'][1])),('__DATA__',j(D)),('__ICONS__',j(ic)),('__HEROES__',j(HE)),('__HICONS__',j(hi)),('__GEAR__',j(GEAR)),('__DB__',j(DB)),('__PATLAS__',b64(S+'/page/patlas.png')),('__PW__',str(json.load(open(S+'/page/picons.json'))['size'][0])),('__PH__',str(json.load(open(S+'/page/picons.json'))['size'][1])),('__PICONS__',j(json.load(open(S+'/page/picons.json'))['pos'])),('__IATLAS__',b64(S+'/page/iatlas.png')),('__IW__',str(ii['size'][0])),('__IH__',str(ii['size'][1])),('__IICONS__',j(ii['pos']))):
     assert t.count(a)==1,a;t=t.replace(a,b)
 open(out,'w',encoding='utf8').write(t);print('runes',len(D),'heroes',len(HE),'bytes',len(t.encode()))

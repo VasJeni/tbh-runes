@@ -204,3 +204,30 @@ for k,v in items.items():
 DB=dict(lists=LS,items=items,desc=desc,str=STR,rq=rq,groups=[[int(x) for x in IGR[g]] for g in GL],src=src,bsrc=bsrc,uses=uses,stages=stages,recipes=recipes,
         diff=[LOC.get('Difficulty_'+d,d) for d in DIFF])
 print('db items',len(items),'src',len(src),'lists',len(LS),'groups',len(used_groups),'bytes',len(json.dumps(DB,ensure_ascii=False,separators=(',',':'))))
+# --- pets
+PSPR={'1001':'bat','1002':'beholder','1003':'flyingskull','1004':'bluegolem','1005':'blackspirit','6001':'flyingsword','6002':'butterfly','6003':'dragon','2001':'halloweencandy','2002':'halloweenpumpkin'}
+MON={m['MonsterKey']:m for m in rd('MonsterInfoData')}
+PST=collections.defaultdict(list)
+for r in rd('PetStatInfoData'):PST[r['PetStatKey']].append(r)
+EVP={e['EventKey']:e for e in rd('EventPeriodInfoData')}
+def astat(st,v):
+    tp=LOC.get('AccountStat_'+st) or (LOC.get('AccountStatName_'+st,st)+' +{0}')
+    return tp.replace('{0}',('%g'%(int(v)/10)).replace('.',','))
+pets=[]
+for p in rd('PetInfoData'):
+    e=dict(k=p['PetKey'],n=tx(p['NameKey']),d=LOC.get(p['DescriptionKey'],''),s=PSPR.get(p['PetKey'],''),b=[astat(r['STATTYPE'],r['Value']) for r in PST[p['StatDataKey']]],u=p['UnlockCondition'])
+    if p['UnlockCondition']=='KillMonster':
+        mk=p['Param1'];m=MON[mk];e['m']=tx(m['MonsterNameStringKey']);e['c']=int(p['Param2']);loc=[]
+        for s in ST.values():
+            ms={x.split('_')[0]:int(x.split('_')[1]) for x in s['Monsters'].split()}
+            boss=s['BossMonsterKey']==mk
+            if mk not in ms and not boss:continue
+            tot=sum(ms.values()) or 1;share=ms.get(mk,0)/tot
+            per=int(s['WaveAmount'] or 0)*int(s['WaveMonsterAmount'] or 0)*share
+            loc.append([s['StageKey'],round(share*100),round(per),int(boss)])
+        e['l']=sorted(loc,key=lambda x:(stages[x[0]][2]!='NORMAL',stages[x[0]][1],stages[x[0]][5]))
+    if p['UnlockCondition']=='DLC':e['dlc']=p['Param1']
+    if p['EventKey']:ev=EVP.get(p['EventKey'],{});e['ev']=[ev.get('StartDateUtc','')[:10],ev.get('EndDateUtc','')[:10]]
+    pets.append(e)
+DB['pets']=pets
+print('pets',len(pets),[ (e['n'],len(e.get('l',[]))) for e in pets])
