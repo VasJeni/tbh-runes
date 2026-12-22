@@ -34,9 +34,11 @@ for h in rd('HeroInfoData'):
     HE[k]=dict(name=tx(h['HeroNameKey']),nodes=ns)
 
 # --- gear, sockets, relics
-GRC={'COMMON':'#b8b0a0','UNCOMMON':'#6fcf6f','RARE':'#5aa8ff','LEGENDARY':'#c58cff','IMMORTAL':'#ffa64d','ARCANA':'#ff6fa8','BEYOND':'#4fe0d0','CELESTIAL':'#ffe066','DIVINE':'#ff7b5c','COSMIC':'#e98bff'}
+GRC={'COMMON':'#b4b4b4','UNCOMMON':'#62c23c','RARE':'#4f9bea','LEGENDARY':'#e47a22','IMMORTAL':'#ec3d36','ARCANA':'#b463e6','BEYOND':'#ec4f82','CELESTIAL':'#8fdaf5','DIVINE':'#f4dc96','COSMIC':'#ffad4a'}
+# icon tile backgrounds sampled from the game's ItemSlot_GradeBg_<GRADE> sprites
+GBG={'COMMON':'#303030','UNCOMMON':'#306818','RARE':'#184070','LEGENDARY':'#904000','IMMORTAL':'#881010','ARCANA':'#581878','BEYOND':'#701838','CELESTIAL':'#68c0e0','DIVINE':'#f0d888','COSMIC':'#1c1030'}
 GR=[g['GRADE'] for g in rd('GradeInfoData')]
-grades=[[g['GRADE'],tx('Grade_'+g['GRADE']),GRC[g['GRADE']],int(g['InherentSlotAmount']),int(g['ExtraSlotAmount_Decoration']),int(g['ExtraSlotAmount_Engraving']),int(g['ExtraSlotAmount_Inscription']),int(g['SlotAmount_Reliquary'])] for g in rd('GradeInfoData')]
+grades=[[g['GRADE'],tx('Grade_'+g['GRADE']),GRC[g['GRADE']],int(g['InherentSlotAmount']),int(g['ExtraSlotAmount_Decoration']),int(g['ExtraSlotAmount_Engraving']),int(g['ExtraSlotAmount_Inscription']),int(g['SlotAmount_Reliquary']),GBG[g['GRADE']]] for g in rd('GradeInfoData')]
 IT=[i for i in rd('ItemInfoData') if not i['IsDeletedInServer']];GI={g['GearKey']:g for g in rd('GearInfoData')}
 SMI=collections.defaultdict(list)
 for r in rd('StatModInfoData'):SMI[r['StatModKey']].append(r)
