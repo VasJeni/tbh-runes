@@ -82,7 +82,7 @@ for i in IT:
     if not uk or uk not in UMI:continue
     x,lost,sk=umod(uk)
     if not x:continue
-    e=uq.setdefault(uk,dict(u=uk,n=tx(i['NameKey']),i=i['IconPath'],g=[],l=999,p=i['PARTS'],t=i['GEARTYPE'],x=x,sk=sk,lost=int(lost)))
+    e=uq.setdefault(uk,dict(k=i['ItemKey'],u=uk,n=tx(i['NameKey']),i=i['IconPath'],g=[],l=999,p=i['PARTS'],t=i['GEARTYPE'],x=x,sk=sk,lost=int(lost)))
     if i['GRADE'] not in e['g']:e['g'].append(i['GRADE'])
     e['l']=min(e['l'],int(i['Level'] or 0))
 for e in uq.values():e['g'].sort(key=GR.index)
@@ -115,7 +115,8 @@ GEAR=dict(rc={c:LOC.get('Relic_'+c) for c in ['Red','Blue','Yellow','Purple','Wh
  hw={h['HeroKey']:[h['MainWeaponGearType'],h['SubWeaponGearType']] for h in rd('HeroInfoData')},base=ii['base'],uq=sorted(uq.values(),key=lambda e:(e['l'],e['u'])),mats=mats,res=res,
  relic=dict(collections.Counter(r['RelicType'] for r in rd('RelicInfoData'))))
 print('uniques',len(uq),'lost',sum(e['lost'] for e in uq.values()),'mats',len(mats),'res',len(res),'res w/o reliquary',sum(1 for r in res if not r['g']))
+exec(open(H0+'/db.py',encoding='utf8').read())
 t=open(H0+'/src/page.html',encoding='utf8').read()
-for a,b in (('__ATLAS__',b64(S+'/page/atlas.png')),('__HATLAS__',b64(S+'/page/hatlas.png')),('__HW__',str(hi['size'][0])),('__HH__',str(hi['size'][1])),('__DATA__',j(D)),('__ICONS__',j(ic)),('__HEROES__',j(HE)),('__HICONS__',j(hi)),('__GEAR__',j(GEAR)),('__IATLAS__',b64(S+'/page/iatlas.png')),('__IW__',str(ii['size'][0])),('__IH__',str(ii['size'][1])),('__IICONS__',j(ii['pos']))):
+for a,b in (('__ATLAS__',b64(S+'/page/atlas.png')),('__HATLAS__',b64(S+'/page/hatlas.png')),('__HW__',str(hi['size'][0])),('__HH__',str(hi['size'][1])),('__DATA__',j(D)),('__ICONS__',j(ic)),('__HEROES__',j(HE)),('__HICONS__',j(hi)),('__GEAR__',j(GEAR)),('__DB__',j(DB)),('__IATLAS__',b64(S+'/page/iatlas.png')),('__IW__',str(ii['size'][0])),('__IH__',str(ii['size'][1])),('__IICONS__',j(ii['pos']))):
     assert t.count(a)==1,a;t=t.replace(a,b)
 open(out,'w',encoding='utf8').write(t);print('runes',len(D),'heroes',len(HE),'bytes',len(t.encode()))
