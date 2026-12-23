@@ -231,3 +231,26 @@ for p in rd('PetInfoData'):
     pets.append(e)
 DB['pets']=pets
 print('pets',len(pets),[ (e['n'],len(e.get('l',[]))) for e in pets])
+# --- raw gear stats for the hero gear picker: key -> [partIdx, baseCount, hasPool, uniqueKey, statIdx, value, ...]
+GPARTS=['MAIN_WEAPON','SUB_WEAPON','HELMET','ARMOR','GLOVES','BOOTS','BRACER','AMULET','RING','EARING']
+GST=[];GSI={}
+def gsi(st,mod):
+    k=st+' '+mod
+    if k not in GSI:GSI[k]=len(GST);GST.append(k)
+    return GSI[k]
+gs={}
+for i in IT:
+    if i['ITEMTYPE']!='GEAR' or i['PARTS'] not in GPARTS:continue
+    g=GI.get(i['GearKey'])
+    if not g:continue
+    st=[];nb=0;gt=GTI.get(i['GEARTYPE'])
+    if gt:
+        for n in(1,2):
+            s=gt[f'BaseStat{n}_STATTYPE']
+            if nz(s) and nz(g[f'BaseStat{n}_Value']):st+=[gsi(s,gt[f'BaseStat{n}_MODTYPE']),int(g[f'BaseStat{n}_Value'])];nb+=1
+    for n in(1,2,3):
+        s=g[f'InherentStat{n}_STATTYPE']
+        if nz(s):st+=[gsi(s,g[f'InherentStat{n}_MODTYPE']),int(g[f'InherentStat{n}_Value'])]
+    gs[i['ItemKey']]=[GPARTS.index(i['PARTS']),nb,int(nz(g['InherentPoolKey'])),int(g['UniqueModKey']) if g['UniqueModKey'] in UMI else 0]+st
+DB['gs']=gs;DB['gst']=GST
+print('gear stats',len(gs),'stat kinds',len(GST))
