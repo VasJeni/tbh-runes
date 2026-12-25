@@ -252,7 +252,7 @@ for i in IT:
         s=g[f'InherentStat{n}_STATTYPE']
         if nz(s):st+=[gsi(s,g[f'InherentStat{n}_MODTYPE']),int(g[f'InherentStat{n}_Value'])]
     gs[i['ItemKey']]=[GPARTS.index(i['PARTS']),nb,int(nz(g['InherentPoolKey'])),int(g['UniqueModKey']) if g['UniqueModKey'] in UMI else 0]+st
-DB['gs']=gs;DB['gst']=GST
+DB['gs']=gs;DB['gst']=GST;DB['gstp']=[int('%' in (LOC.get('Stat_'+x.replace(' ','_'),'') or '%')) if x.split()[1]=='FLAT' else 1 for x in GST]
 print('gear stats',len(gs),'stat kinds',len(GST))
 # --- farm guide: per-run rewards of every NORMAL / PLAGUE stage (base values, no player bonuses)
 SLV={r['StageLevel']:r for r in rd('StageLevelInfoData')}

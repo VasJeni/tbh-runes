@@ -52,6 +52,11 @@ svg.hero{width:45px;height:66px}svg.skill{width:42px;height:48px;flex:none}
 #vg{display:block;overflow:auto}#vg[hidden]{display:none}#gmain{padding:18px 24px 40px;max-width:1180px}#gmain h2{font-size:21px;margin:0 0 10px}#gmain h3,#hgs h3{font-size:16px;margin:22px 0 8px}#gmain ul{padding-left:20px}#gmain li{margin:4px 0}
 svg.it{width:44px;height:44px;flex:none;image-rendering:pixelated;background:var(--gb,#15120e);border:2px solid var(--gc,#51483a);border-radius:6px;padding:3px}svg.it.s{width:30px;height:30px;padding:2px;border-width:1px}
 .gp{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:6px 0 10px}.gp label{display:flex;gap:8px;align-items:center}.gp input[type=range]{width:180px}.gp b.lv{min-width:2.5em;display:inline-block}.gpc{display:flex;flex-direction:column;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;min-width:0}.gpc.star{border-color:var(--gold)}.gpc>b{font-size:14px}.gpc .gst{font-size:12px;line-height:1.35;color:var(--ink)}.gpc .alt{display:flex;flex-direction:column;gap:3px;border-top:1px solid var(--line);padding-top:4px;margin-top:2px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}.cs{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;min-width:0}.cs ul{margin:4px 0;padding-left:18px}
+.csh{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px}.csh b{font-size:15px}.csh button{font-size:12px;margin-left:4px}
+.csr{display:grid;grid-template-columns:110px 26px minmax(0,1fr);gap:6px;align-items:center;margin:3px 0}.csl{color:var(--dim)}.csi svg.it.s,.csi .noic{width:24px;height:24px}.csr select{width:100%;min-width:0;padding:4px 6px;font-size:13px}
+table.ctb{margin:8px 0}table.ctb td:not(:first-child){text-align:right}table.ctb tr.cdps td{font-weight:700;color:var(--gold)}.up{color:#6fd36f}.down{color:#ef6a5a}
+@media(max-width:820px){.cmp{grid-template-columns:1fr}.csr{grid-template-columns:90px 26px minmax(0,1fr)}}
 .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}.gs{display:flex;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px}.gs b{display:block;font-size:14px}.gs b+span{display:block}
 .uqs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}.uq{display:flex;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:13px}.uq.star{border-color:var(--gold)}.uq b{font-size:14px}
 .gr{display:inline-block;font-size:11px;border:1px solid currentColor;border-radius:4px;padding:0 5px;margin:3px 3px 3px 0}
@@ -250,7 +255,7 @@ function htip(n,e){const t=$('tip'),v=pl(n.k);t.innerHTML=`<b>${title(n)}</b><br
 $('tree').onmousemove=e=>{const k=e.target.closest('[data-k]');k?htip(A[k.dataset.k],e):$('tip').style.display='none'};$('tree').onmouseleave=()=>$('tip').style.display='none';
 const G=__GEAR__,II=__IICONS__;
 const GR={};G.grades.forEach((g,i)=>GR[g[0]]={i,n:g[1],c:g[2],b:g[8],s:g.slice(3,8)});
-const SNX={AddHpPerHit:'HP за удар',AllElementalResistance:'Опір усім стихіям',AreaOfEffect:'Область дії',BaseAttackCountReduction:'Менше атак для навичок',CastSpeed:'Швидкість накладання',ChaosResistance:'Опір хаосу',ColdDamagePercent:'Шкода холодом',DamageReduction:'Зниження шкоди',ElementalBlockChance:'Блок стихій',ElementalDodgeChance:'Ухиляння від стихій',FireDamagePercent:'Шкода вогнем',HpLeech:'Вампіризм',HpRegenPerSec:'Відновлення HP за секунду',LightningDamagePercent:'Шкода блискавкою',Multistrike:'Мультиудар',PhysicalDamagePercent:'Фізична шкода',ProjectileCount:'Кількість снарядів'};
+const SNX={IncreaseExpAmount:'Отримання досвіду',AddHpPerHit:'HP за удар',AllElementalResistance:'Опір усім стихіям',AreaOfEffect:'Область дії',BaseAttackCountReduction:'Менше атак для навичок',CastSpeed:'Швидкість накладання',ChaosResistance:'Опір хаосу',ColdDamagePercent:'Шкода холодом',DamageReduction:'Зниження шкоди',ElementalBlockChance:'Блок стихій',ElementalDodgeChance:'Ухиляння від стихій',FireDamagePercent:'Шкода вогнем',HpLeech:'Вампіризм',HpRegenPerSec:'Відновлення HP за секунду',LightningDamagePercent:'Шкода блискавкою',Multistrike:'Мультиудар',PhysicalDamagePercent:'Фізична шкода',ProjectileCount:'Кількість снарядів'};
 const sn=s=>SNX[s]||G.sn[s]||s;
 const iic=(k,c='it',g)=>{const p=II[k];return p?`<svg class="${c}" viewBox="${p.join(' ')}"${g?` style="--gc:${GR[g].c};--gb:${GR[g].b}"`:''} aria-hidden="true"><use href="#iatlas"/></svg>`:''};
 const grc=g=>`<span class="gr" style="color:${GR[g].c}">${GR[g].n}</span>`;
@@ -277,12 +282,12 @@ function gearHero(h){const p=PR[h];if(!p)return;
  const row=(g,s,i)=>{const l=MB[g+s]||[];return`<div class="pr"><span class="n">${i+1}</span><b>${sn(s)}</b><div class="ms">${l.length?l.slice(0,3).map(([m,x])=>mc(m,x)).join(''):'<span class="dim">немає каменя з цим статом</span>'}</div></div>`};
  const ins=INS[0],ok=new Set(ins.e.C.map(x=>x[0]));
  $('hgear').innerHTML=`<p>${p.note}</p><p class="dim">Які стати брати: моя порада за навичками героя. Назви каменів і значення взято з файлів гри (версія 1.4.2).</p>
-<h3>Що вдягати</h3><div id="gpick"></div>
+<h3>Що вдягати</h3><div id="gpick"></div><h3>Порівняння двох наборів</h3><div id="gcmp"></div>
 <p class="dim">Бери річ вищої рідкісності, навіть якщо в неї нижчий рівень: від рідкісності залежить кількість слотів для каменів. Таблиця слотів є у вкладці «Речі та покращення».</p>
 <h3>Інкрустація: які камені вставляти</h3><p class="dim">Зверху найважливіше. Біля кожного стату три найкращі камені, від найрідкісніших. <b>Д</b>: декорація, дає саме цей стат. <b>Г ½</b>: гравірування, дає один із двох статів навмання.</p>
 <div class="prio">${['W','A','J'].map(g=>`<div class="pc"><b>${GG[g]}</b> <span class="dim">(${PARTS.filter(pt=>PG2[G.pg[pt]]==g).map(pt=>G.parts[pt].toLowerCase()).join(', ')})</span>${p[g].map((s,i)=>row(g,s,i)).join('')}</div>`).join('')}</div>
 <p class="insp">${iic(ins.i,'it s',ins.g)}<span><b>Напис</b> (сувій, у будь-яку частину від Аркани) дає випадковий стат. Для цього героя вдалі: ${p.I.filter(s=>ok.has(s)).map(sn).join(', ')}. Якщо випало щось інше, Видалення прибере стат, але сувій пропаде.</span></p>
-<h3>Унікальні речі для героя: ${H[h].name}</h3>${us.length?`<p class="dim">Ці речі мають особливу властивість. ★ змінює навички з цього білду.</p><div class="uqs">${us.map(([e,s])=>uqc(e,s)).join('')}</div>`:'<p class="dim">Немає</p>'}`;setTimeout(()=>gpick(h))}
+<h3>Унікальні речі для героя: ${H[h].name}</h3>${us.length?`<p class="dim">Ці речі мають особливу властивість. ★ змінює навички з цього білду.</p><div class="uqs">${us.map(([e,s])=>uqc(e,s)).join('')}</div>`:'<p class="dim">Немає</p>'}`;setTimeout(()=>{gpick(h);gcmp(h)})}
 const STAR={20104:1,20101:1,20109:1,20108:1,20308:1,20303:1,20407:1,20508:1,20509:1};
 let gf={r:'all',u:'all'};
 const pips=c=>Object.entries(c).map(([k,n])=>`<span class="pips" title="${G.rc[k]} × ${n}">${('<i class="pip" style="background:'+RC[k]+'"></i>').repeat(n)}</span>`).join(' ');
@@ -347,7 +352,8 @@ function gpick(h){const el=$('gpick');if(!el||!PR[h])return;
  const ok=k=>{const d=DI[k];return d&&d[3]<=c.l&&d[2]<=c.g&&SRC[k]};
  const bypart=PARTS.map(()=>[]);for(const k in DB.gs){const r=DB.gs[k],pt=PARTS[r[0]];if(!ok(k))continue;
   if(pt=='MAIN_WEAPON'&&DI[k][5]!=G.hw[h][0]||pt=='SUB_WEAPON'&&DI[k][5]!=G.hw[h][1])continue;bypart[r[0]].push([k,...gpScore(h,k)])}
- const card=(pt,i)=>{const l=bypart[i].sort((a,b)=>b[1]-a[1]||DI[b[0]][3]-DI[a[0]][3]),g=PG2[G.pg[pt]];
+ bypart.forEach(l=>l.sort((a,b)=>b[1]-a[1]||DI[b[0]][3]-DI[a[0]][3]));GPB[h]=bypart.map(l=>l[0]?l[0][0]:'');
+ const card=(pt,i)=>{const l=bypart[i],g=PG2[G.pg[pt]];
   const head=`<b>${G.parts[pt]}</b><span class="dim">Стати: ${PR[h][g].slice(0,3).map(sn).join(', ')}</span>`;
   if(!l.length)return`<div class="gpc">${head}<span class="dim">Немає речей до рівня ${c.l} і цієї рідкості</span></div>`;
   const[k,s,st]=l[0],d=(DB.desc[k]||[]).map(n=>DB.str[n]),pool=DB.gs[k][2];
@@ -357,6 +363,33 @@ function gpick(h){const el=$('gpick');if(!el||!PR[h])return;
 <div class="slots">${PARTS.map(card).join('')}</div>`;
  $('gpg').onchange=e=>{c.g=+e.target.value;gpSave();gpick(h)};
  const r=$('gpl');r.oninput=()=>{$('gplv').textContent=Math.max(1,+r.value)};r.onchange=()=>{c.l=Math.max(1,+r.value);gpSave();gpick(h)}}
+const GPB={};
+// ---- compare two gear sets: approximate basic-attack DPS
+const CSK='tbh-cmp-v1';let CS={};try{CS=JSON.parse(localStorage.getItem(CSK))||{}}catch(e){}
+const csave=()=>{try{localStorage.setItem(CSK,JSON.stringify(CS))}catch(e){}};
+function cstats(h,set){const acc={},un=[];
+ set.forEach(k=>{const r=k&&DB.gs[k];if(!r)return;for(let n=4;n<r.length;n+=2){const[st,md]=DB.gst[r[n]].split(' '),a=acc[st]=acc[st]||{f:0,a:0,m:1,p:DB.gstp[r[n]]};const v=r[n+1];if(md=='FLAT')a.f+=v;else if(md=='ADDITIVE')a.a+=v;else a.m*=1+v/1000}
+  if(r[3])(DB.desc[k]||[]).map(i=>DB.str[i]).filter(x=>x.startsWith('★')).forEach(x=>un.push(x.slice(2)))});
+ const b=H[h].base,val=s=>{const a=acc[s]||{f:0,a:0,m:1};return((b[s]||0)+a.f)*(1+a.a/1000)*a.m};
+ const ad=val('AttackDamage'),as=val('AttackSpeed')/100,cc=Math.min(1,val('CriticalChance')/1000),cd=val('CriticalDamage')/1000;
+ const core=['AttackDamage','AttackSpeed','CriticalChance','CriticalDamage','MaxHp','Armor','CooldownReduction'];
+ const other=Object.keys(acc).filter(s=>!core.includes(s)).map(s=>{const a=acc[s],x=[];if(a.f)x.push('+'+(a.p?(a.f/10).toLocaleString('uk')+'%':a.f.toLocaleString('uk')));if(a.a)x.push('+'+(a.a/10).toLocaleString('uk')+'% збільш.');if(a.m!=1)x.push('+'+((a.m-1)*100).toLocaleString('uk',{maximumFractionDigits:1})+'% більше');return sn(s)+' '+x.join(', ')});
+ return{dps:ad*as*(1+cc*(cd-1)),ad,as,cc,cd,hp:val('MaxHp'),ar:val('Armor'),cdr:val('CooldownReduction')/10,other,un}}
+function gcmp(h){const el=$('gcmp');if(!el||!H[h]||!H[h].base)return;
+ const c=CS[h]||(CS[h]={A:(GPB[h]||[]).slice(),B:PARTS.map(()=>'')});
+ const opts=PARTS.map((pt,i)=>{const L=Object.keys(DB.gs).filter(k=>{const r=DB.gs[k];return r[0]==i&&DI[k]&&(SRC[k]||k==c.A[i]||k==c.B[i])&&(pt!='MAIN_WEAPON'||DI[k][5]==G.hw[h][0])&&(pt!='SUB_WEAPON'||DI[k][5]==G.hw[h][1])}).sort((a,b)=>DI[b][3]-DI[a][3]||DI[b][2]-DI[a][2]||(DI[a][0]>DI[b][0]?1:-1));
+  let o='',lv=null;L.forEach(k=>{if(DI[k][3]!==lv){if(lv!==null)o+='</optgroup>';lv=DI[k][3];o+=`<optgroup label="Рівень ${lv}">`}o+=`<option value="${k}" style="color:${gcol(DI[k][2])}">${DI[k][0]} · рів. ${DI[k][3]} · ${gnm(DI[k][2])}</option>`});return o+(lv!==null?'</optgroup>':'')});
+ const side=w=>`<div class="cs"><div class="csh"><b>Набір ${w}</b><span><button data-a="pick" data-w="${w}">З підбору</button>${w=='B'?'<button data-a="copy" data-w="B">Копія A</button>':''}<button data-a="clr" data-w="${w}">Очистити</button></span></div>${PARTS.map((pt,i)=>`<label class="csr"><span class="csl">${G.parts[pt]}</span><span class="csi">${c[w][i]&&DI[c[w][i]]?`<a href="#db/${c[w][i]}" title="${DI[c[w][i]][0]}">${iik(c[w][i])}</a>`:'<span class="noic"></span>'}</span><select data-w="${w}" data-i="${i}"><option value="">— нічого —</option>${opts[i].replace(`value="${c[w][i]}"`,`value="${c[w][i]}" selected`)}</select></label>`).join('')}</div>`;
+ const A=cstats(h,c.A),B=cstats(h,c.B),f1=x=>x.toLocaleString('uk',{maximumFractionDigits:x<10?2:0});
+ const rows=[['DPS звичайних атак','dps',f1,1],['Шкода атаки','ad',f1,1],['Атак за секунду','as',x=>x.toLocaleString('uk',{maximumFractionDigits:2}),1],['Шанс крита','cc',x=>(x*100).toLocaleString('uk',{maximumFractionDigits:1})+'%',1],['Шкода крита','cd',x=>(x*100).toLocaleString('uk',{maximumFractionDigits:0})+'%',1],['Макс. HP','hp',f1,1],['Броня','ar',f1,1],['Зменш. відновлення','cdr',x=>x.toLocaleString('uk',{maximumFractionDigits:1})+'%',1]];
+ const dif=(a,b)=>{if(!a&&!b)return'';if(!a)return'<span class="up">нове</span>';const d=(b/a-1)*100;return Math.abs(d)<0.05?'<span class="dim">=</span>':`<span class="${d>0?'up':'down'}">${d>0?'+':''}${d.toLocaleString('uk',{maximumFractionDigits:1})}%</span>`};
+ const lst=(t,a)=>a.length?`<div><b>${t}</b><ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:'';
+ el.innerHTML=`<p class="dim">Вибери речі для двох наборів і порівняй. «З підбору» бере речі з блоку вище (для вибраного рівня й рідкості). DPS тут приблизний: лише звичайні атаки героя, за формулою шкода атаки × атак за секунду × середній множник крита. Стати рахуються так: (база героя + «+N») × (1 + сума «% збільшення») × кожне «% більше». Не враховано навички, руни, камені, улюбленців, унікальні властивості й решту статів (їх видно нижче окремим списком), а також опір і броню ворогів.</p>
+<div class="cmp">${side('A')}${side('B')}</div>
+<table class="gt ctb"><tr><th></th><th>Набір A</th><th>Набір B</th><th>B порівняно з A</th></tr>${rows.map(([n,k,f,x],i)=>`<tr${i==0?' class="cdps"':''}><td>${n}</td><td>${f(A[k])}</td><td>${f(B[k])}</td><td>${dif(A[k],B[k])}</td></tr>`).join('')}</table>
+<div class="cmp">${['A','B'].map(w=>{const S=w=='A'?A:B;return`<div class="cs">${lst('Інші стати набору '+w+' (не в DPS)',S.other)}${lst('Унікальні властивості набору '+w,S.un)}${!S.other.length&&!S.un.length?'<span class="dim">Інших статів немає</span>':''}</div>`}).join('')}</div>`;
+ el.querySelectorAll('select').forEach(s=>s.onchange=()=>{c[s.dataset.w][+s.dataset.i]=s.value;csave();gcmp(h)});
+ el.querySelectorAll('button[data-a]').forEach(b=>b.onclick=()=>{const w=b.dataset.w,a=b.dataset.a;c[w]=a=='pick'?(GPB[h]||[]).slice():a=='copy'?c.A.slice():PARTS.map(()=>'');csave();gcmp(h)})}
 const gpSave=()=>{try{localStorage.setItem(GPK,JSON.stringify(GPS))}catch(e){}};
 const BOXSRC={};DB.src.forEach((s,i)=>{if(s[0]=='b')BOXSRC[s[1]]=i});
 const rtitle=r=>{const x=DB.recipes[r];if(!x)return r;return x[0]=='c'?`Створення в Кубі: ${x[1]}${x[2]?' ('+x[2]+')':''}`:x[0]=='o'?`Підношення: ${x[1]}`:`Синтез у Кубі: 9 речей → ${gnm(GRK[x[2]]??0)}, рівень ${x[3]}`};

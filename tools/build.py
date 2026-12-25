@@ -31,7 +31,7 @@ for h in rd('HeroInfoData'):
             q=P[v];icn={'Passive_IncreaseProjectileDamage':'Passive_ProjectileDamage','Passive_SkillHealIncrease':'Passive_SkillHealAmount'}.get(q['SkillNameKey'],q['SkillNameKey']);assert icn in hi['pos'],icn
             n.update(stat=q['STATTYPE'],mod=q['MODTYPE'],v=int(q['Value']),icon=icn)
         ns.append(n)
-    HE[k]=dict(name=tx(h['HeroNameKey']),nodes=ns)
+    HE[k]=dict(name=tx(h['HeroNameKey']),nodes=ns,base={x:int(h[x] or 0) for x in ('AttackDamage','AttackSpeed','CastSpeed','CriticalChance','CriticalDamage','MaxHp','Armor','CooldownReduction')})
 
 # --- gear, sockets, relics
 GRC={'COMMON':'#b4b4b4','UNCOMMON':'#62c23c','RARE':'#4f9bea','LEGENDARY':'#e47a22','IMMORTAL':'#ec3d36','ARCANA':'#b463e6','BEYOND':'#ec4f82','CELESTIAL':'#8fdaf5','DIVINE':'#f4dc96','COSMIC':'#ffad4a'}
