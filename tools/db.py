@@ -254,3 +254,19 @@ for i in IT:
     gs[i['ItemKey']]=[GPARTS.index(i['PARTS']),nb,int(nz(g['InherentPoolKey'])),int(g['UniqueModKey']) if g['UniqueModKey'] in UMI else 0]+st
 DB['gs']=gs;DB['gst']=GST
 print('gear stats',len(gs),'stat kinds',len(GST))
+# --- farm guide: per-run rewards of every NORMAL / PLAGUE stage (base values, no player bonuses)
+SLV={r['StageLevel']:r for r in rd('StageLevelInfoData')}
+farm=[];fmiss=set()
+for s in rd('StageInfoData'):
+    if s['STAGETYPE'] not in('NORMAL','PLAGUE'):continue
+    ms=[x.rsplit('_',1) for x in s['Monsters'].split()];fmiss|={k for k,_ in ms if k not in MON};ms=[(k,int(w)) for k,w in ms if k in MON]
+    if not ms:continue
+    tw=sum(w for _,w in ms);n=int(s['WaveAmount'])*int(s['WaveMonsterAmount']);sl=SLV[s['StageLevel']]
+    me,mg=int(sl['MonsterExpMultiplier'])/100,int(sl['MonsterGoldMultiplier'])/100
+    exp=n*sum(int(MON[k]['RewardExp'])*w for k,w in ms)/tw*me;gold=n*sum(int(MON[k]['RewardGold'])*w for k,w in ms)/tw*mg
+    b=MON.get(s['BossMonsterKey'])
+    if b:exp+=int(b['RewardExp'])*me*int(s['BossExpMultiplier'] or 100)/100;gold+=int(b['RewardGold'])*mg*int(s['BossGoldMultiplier'] or 100)/100
+    farm.append([s['StageKey'],n,round(exp),round(gold),round(n*int(s['MonsterDropItemRateM'] or 0)/1e6,2),s['MonsterDropItemKey'] if s['MonsterDropItemKey'] in items else '',
+                 round(int(s['BossDropItemRateM'] or 0)/1e4,1),s['BossDropItemKey'] if s['BossDropItemKey'] in items else ''])
+DB['farm']=farm
+print('farm stages',len(farm),'unknown monsters skipped',sorted(fmiss))
